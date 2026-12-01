@@ -438,8 +438,11 @@
                 let filtered = isHardware ? data.devices.filter(d => d.site_group === site && d.type !== 'AP' && d.type !== 'CCTV') : data.devices.filter(d => d.site_group === site && d.type === typeFilter);
                 if (filtered.length === 0) { container.innerHTML = '<span class="text-xs text-gray-400 italic">None registered</span>'; return; }
 
-                container.innerHTML = filtered.map(d => `
-                    <div class="rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 p-2.5 flex justify-between items-center text-xs">
+                let top5 = filtered.slice(0, 5);
+                let rest = filtered.slice(5);
+
+                let html = top5.map(d => `
+                    <div class="rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 p-2.5 flex justify-between items-center text-xs mb-1.5">
                         <div class="truncate pr-2 cursor-pointer flex-grow" onclick="window.open('${d.web_url}', '_blank')">
                             <div class="font-semibold text-gray-800 dark:text-gray-200 truncate hover:text-brand-500 underline decoration-dotted">${d.name}</div>
                             <div class="flex items-center space-x-1.5 flex-wrap font-mono mt-0.5">
@@ -460,6 +463,19 @@
                         </div>
                     </div>
                 `).join('');
+
+                if (rest.length > 0) {
+                    html += `
+                        <div class="mt-2">
+                            <select onchange="if(this.value) { openDeviceHistory(this.value); this.value=''; }" class="w-full text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-lg p-1.5 focus:outline-none cursor-pointer">
+                                <option value="">📁 Perangkat Lainnya (${rest.length})...</option>
+                                ${rest.map(d => `<option value="${d.name}">${d.name} (${d.ip}) [${d.is_online ? 'ONLINE' : 'OFFLINE'}]</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
+                }
+
+                container.innerHTML = html;
             }
 
             ['Kapal', 'Office', 'Sterina'].forEach(site => {
