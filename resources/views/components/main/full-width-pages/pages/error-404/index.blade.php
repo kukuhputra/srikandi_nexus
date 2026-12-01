@@ -13,5 +13,5 @@
         </x-ui.button>
     </div>
 
-    <p class="absolute start-1/2 bottom-6 -translate-x-1/2 text-center text-sm text-gray-500 rtl:translate-x-1/2 dark:text-gray-400">&copy; {{ date('Y') }} - TailAdmin</p>
+    <p class="absolute start-1/2 bottom-6 -translate-x-1/2 text-center text-sm text-gray-500 rtl:translate-x-1/2 dark:text-gray-400">&copy; {{ date('Y') }} - NEXUS</p>
 </div>

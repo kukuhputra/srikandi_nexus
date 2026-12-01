@@ -58,12 +58,12 @@
     @mouseleave="$store.sidebar.setHovered(false)">
     <!-- Logo Section -->
     <div class="py-8 flex items-center gap-2" :class="(!$store.sidebar.isExpanded && !$store.sidebar.isHovered && !$store.sidebar.isMobileOpen) ? 'justify-center' : 'justify-between'">
-        <a href="/">
+        <a href="{{ route('dashboard') }}">
             <div class="hidden [.sidebar-expanded_&]:block">
-                <img class="dark:hidden" src="/assets/images/logo/nexus_hitam.png" alt="Logo" width="140" height="42" />
-                <img class="hidden dark:block" src="/assets/images/logo/nexus_putih.png" alt="Logo" width="140" height="42" />
+                <img class="dark:hidden" src="/assets/images/logo/nexus_hitam.png" alt="Logo" width="150" height="40" />
+                <img class="hidden dark:block" src="/assets/images/logo/nexus_putih.png" alt="Logo" width="150" height="40" />
             </div>
-            <img class="block [.sidebar-expanded_&]:hidden" src="/assets/images/logo/logo-icon.svg" alt="Logo" width="32" height="32" />
+            <img class="block [.sidebar-expanded_&]:hidden rounded-lg" src="/assets/images/logo/logo-icon.png" alt="Logo" width="32" height="32" />
         </a>
     </div>
 
@@ -204,7 +204,9 @@
         </nav>
 
         <!-- Sidebar Widget -->
-
+        <div x-data x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen" x-transition class="mt-auto">
+            @include('layouts.sidebar-widget')
+        </div>
 
     </div>
 </aside>

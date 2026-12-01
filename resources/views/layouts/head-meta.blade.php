@@ -1,7 +1,7 @@
 @php
     $pageMeta = config('page-meta.' . str_replace('.', '\.', '/' . trim(request()->path(), '/')));
-    $metaTitle = $pageMeta['title'] ?? 'Nexus Dashboard | Srikandi';
-    $metaDescription = $pageMeta['description'] ?? 'This is ' . ($title ?? 'Dashboard') . ' page for Srikandi Nexus Unified Enterprise & Telemetry Platform';
+    $metaTitle = $pageMeta['title'] ?? 'Laravel ' . ($title ?? 'Dashboard') . ' | NEXUS - Laravel Dashboard Template';
+    $metaDescription = $pageMeta['description'] ?? 'This is Laravel ' . ($title ?? 'Dashboard') . ' page for NEXUS - Laravel Tailwind CSS Admin Dashboard Template';
 @endphp
 <title>{{ $metaTitle }}</title>
 <meta name="description" content="{{ $metaDescription }}">

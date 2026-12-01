@@ -124,7 +124,7 @@
         },
         "widget": {
             "title": "#1 Tailwind CSS Dashboard",
-            "description": "Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.",
+            "description": "Leading Unified Enterprise & Telemetry Platform with 500+ UI Component and Pages.",
             "purchasePlan": "Purchase Plan"
         }
     },
@@ -1118,7 +1118,7 @@
     "sidebar.items.inbox": "Inbox",
     "sidebar.items.inboxDetails": "Details",
     "sidebar.widget.title": "#1 Tailwind CSS Dashboard",
-    "sidebar.widget.description": "Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.",
+    "sidebar.widget.description": "Leading Unified Enterprise & Telemetry Platform with 500+ UI Component and Pages.",
     "sidebar.widget.purchasePlan": "Purchase Plan",
     "header.searchPlaceholder": "Search or type command...",
     "header.toggleSidebar": "Toggle Sidebar",
@@ -1826,7 +1826,7 @@
     "Inbox": "Inbox",
     "Details": "Details",
     "#1 Tailwind CSS Dashboard": "#1 Tailwind CSS Dashboard",
-    "Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.": "Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.",
+    "Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.": "Leading Unified Enterprise & Telemetry Platform with 500+ UI Component and Pages.",
     "Purchase Plan": "Purchase Plan",
     "Search or type command...": "Search or type command...",
     "Toggle Sidebar": "Toggle Sidebar",
@@ -2284,7 +2284,7 @@
     "Select Language": "Select Language",
     "View Profile": "View Profile",
     "Account Settings": "Account Settings",
-    "API keys are used to authenticate requests to the tailadmin API": "API keys are used to authenticate requests to the tailadmin API",
+    "API keys are used to authenticate requests to the tailadmin API": "API keys are used to authenticate requests to the nexus API",
     "Access all your previous invoices.": "Access all your previous invoices.",
     "Action Needed!": "Action Needed!",
     "Add API Key": "Add API Key",

@@ -25,9 +25,9 @@
             </x-ui.button>
 
             <!-- Logo (mobile only) -->
-            <a href="/" class="xl:hidden">
-                <img width="140" height="42" class="dark:hidden" src="/assets/images/logo/nexus_hitam.png" alt="Logo" />
-                <img width="140" height="42" class="hidden dark:block" src="/assets/images/logo/nexus_putih.png" alt="Logo" />
+            <a href="{{ route('dashboard') }}" class="xl:hidden">
+                <img width="154" height="32" class="dark:hidden" src="/assets/images/logo/nexus_hitam.png" alt="Logo" />
+                <img width="154" height="32" class="hidden dark:block" src="/assets/images/logo/nexus_putih.png" alt="Logo" />
             </a>
 
             <!-- Application menu toggle (mobile only) -->

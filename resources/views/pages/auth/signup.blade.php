@@ -154,11 +154,11 @@
                     <!-- ===== Common Grid Shape Start ===== -->
                     <x-common.common-grid-shape />
                     <div class="flex max-w-xs flex-col items-center">
-                        <a href="/" class="mb-4 block">
-                            <img src="./assets/images/logo/auth-logo.svg" alt="Logo" />
+                        <a href="{{ route('dashboard') }}" class="mb-4 block">
+                            <img src="/assets/images/logo/nexus_putih.png" alt="Logo" width="160" />
                         </a>
                         <p class="text-center text-gray-400 dark:text-white/60">
-                            Free and Open-Source Tailwind CSS Admin Dashboard Template
+                            SRIKANDI NEXUS - Enterprise & Telemetry Platform
                         </p>
                     </div>
                 </div>
