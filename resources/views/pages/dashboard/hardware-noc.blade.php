@@ -457,9 +457,9 @@
                 container.innerHTML = `
                     <div class="flex justify-between items-center mb-1.5">
                         <span class="text-[10px] text-gray-400 italic">${filtered.length} perangkat terdaftar</span>
-                        <span class="text-[10px] text-gray-400 italic">${filtered.length > 4 ? 'scroll ↓' : ''}</span>
+                        <span class="text-[10px] text-gray-400 italic">${filtered.length > 3 ? 'scroll ↓' : ''}</span>
                     </div>
-                    <div class="space-y-2 max-h-56 overflow-y-auto text-xs font-mono pr-1">${rows}</div>
+                    <div class="space-y-2 max-h-36 overflow-y-auto text-xs font-mono pr-1">${rows}</div>
                 `;
             }
 
