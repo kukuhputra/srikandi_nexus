@@ -20,6 +20,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/api/export-sla-csv', [App\Http\Controllers\NocController::class, 'exportSlaCsv']);
     Route::get('/api/latency-matrix', [App\Http\Controllers\NocController::class, 'latencyMatrix']);
     Route::get('/api/audit-logs', [App\Http\Controllers\NocController::class, 'auditLogs']);
+    Route::get('/api/device-history', [App\Http\Controllers\NocController::class, 'deviceHistory']);
     Route::get('/api/diagnose', [App\Http\Controllers\NocController::class, 'diagnose']);
 
     Route::get('/cluster-gpu', function () {
