@@ -4,7 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
+    return \Illuminate\Support\Facades\Auth::check() ? redirect()->route('dashboard') : redirect()->route('login');
 });
 
 require __DIR__.'/auth.php';
@@ -15,7 +15,50 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 
     Route::get('/hardware-noc', function () {
-        return view('pages.dashboard.hardware-noc', ['title' => 'Hardware NOC']);
+        $loadAvg = function_exists('sys_getloadavg') ? sys_getloadavg() : [0,0,0];
+        
+        $freeM = shell_exec('free -m');
+        $memTotal = 0; $memUsed = 0; $memFree = 0; $memPercent = 0;
+        if (preg_match('/Mem:\s+(\d+)\s+(\d+)\s+(\d+)/', $freeM, $matches)) {
+            $memTotal = (int)$matches[1];
+            $memUsed = (int)$matches[2];
+            $memFree = (int)$matches[3];
+            $memPercent = $memTotal > 0 ? round(($memUsed / $memTotal) * 100, 1) : 0;
+        }
+
+        $df = shell_exec('df -h /');
+        $diskTotal = 'N/A'; $diskUsed = 'N/A'; $diskPercent = '0%';
+        if (preg_match('/\/dev\/[^\s]+\s+([^\s]+)\s+([^\s]+)\s+([^\s]+)\s+([0-9%]+)/', $df, $matches)) {
+            $diskTotal = $matches[1];
+            $diskUsed = $matches[2];
+            $diskPercent = $matches[4];
+        }
+
+        $dbConnections = 'N/A';
+        $dbStatus = 'Online';
+        try {
+            $pdo = new PDO('pgsql:host=192.168.88.10;port=5433;dbname=nexus_db', 'bigbearcasaos', 'bigbearcasaos', [PDO::ATTR_TIMEOUT => 2]);
+            $res = $pdo->query('select count(*) from pg_stat_activity')->fetch();
+            $dbConnections = $res['count'] ?? 1;
+        } catch (\Exception $e) {
+            $dbStatus = 'Offline / Timeout';
+        }
+
+        $uptime = trim(shell_exec('uptime -p') ?: 'N/A');
+
+        return view('pages.dashboard.hardware-noc', [
+            'title' => 'Hardware NOC',
+            'loadAvg' => $loadAvg,
+            'memTotal' => $memTotal,
+            'memUsed' => $memUsed,
+            'memPercent' => $memPercent,
+            'diskTotal' => $diskTotal,
+            'diskUsed' => $diskUsed,
+            'diskPercent' => $diskPercent,
+            'dbConnections' => $dbConnections,
+            'dbStatus' => $dbStatus,
+            'uptime' => $uptime,
+        ]);
     })->name('hardware-noc');
 
     Route::get('/cluster-gpu', function () {
