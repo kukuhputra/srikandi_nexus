@@ -438,44 +438,29 @@
                 let filtered = isHardware ? data.devices.filter(d => d.site_group === site && d.type !== 'AP' && d.type !== 'CCTV') : data.devices.filter(d => d.site_group === site && d.type === typeFilter);
                 if (filtered.length === 0) { container.innerHTML = '<span class="text-xs text-gray-400 italic">None registered</span>'; return; }
 
-                let top5 = filtered.slice(0, 5);
-                let rest = filtered.slice(5);
-
-                let html = top5.map(d => `
-                    <div class="rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 p-2.5 flex justify-between items-center text-xs mb-1.5">
-                        <div class="truncate pr-2 cursor-pointer flex-grow" onclick="window.open('${d.web_url}', '_blank')">
-                            <div class="font-semibold text-gray-800 dark:text-gray-200 truncate hover:text-brand-500 underline decoration-dotted">${d.name}</div>
-                            <div class="flex items-center space-x-1.5 flex-wrap font-mono mt-0.5">
-                                <span class="text-[10px] text-gray-500 dark:text-gray-400">${d.ip}</span>
-                                ${d.storage ? `<span class="text-[9px] text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 px-1 rounded font-mono">${d.storage}</span>` : ''}
-                            </div>
+                let rows = filtered.map(d => `
+                    <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-800/50 p-2 rounded-lg border border-gray-100 dark:border-gray-800">
+                        <div class="flex items-center space-x-2 truncate flex-grow min-w-0">
+                            <span class="h-2 w-2 rounded-full ${d.is_online ? 'bg-emerald-500' : 'bg-rose-500'} inline-block shrink-0"></span>
+                            <span class="font-bold text-gray-700 dark:text-gray-300 truncate cursor-pointer hover:text-brand-500" onclick="openDeviceHistory('${d.name}')" title="Klik untuk riwayat">${d.name}</span>
+                            <span class="text-gray-400 text-[10px] shrink-0">${d.ip}</span>
                         </div>
-                        <div class="text-right shrink-0 flex items-center space-x-1">
+                        <div class="flex items-center space-x-2 shrink-0 pl-2">
+                            <span class="text-[10px] text-gray-500 dark:text-gray-400">${d.latency}</span>
                             <button onclick="runDiag('${d.ip}', '${d.name}')" class="text-[10px] bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-700 cursor-pointer" title="Ping Test">🔍</button>
                             <button onclick="openDeviceHistory('${d.name}')" class="text-[10px] bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-700 cursor-pointer" title="Riwayat">📈</button>
-                            <div class="pl-1 text-right font-mono">
-                                <div class="flex items-center justify-end space-x-1">
-                                    <span class="text-[9px] text-gray-500">${d.packet_loss}</span>
-                                    <span class="h-2 w-2 rounded-full ${d.is_online ? 'bg-emerald-500' : 'bg-rose-500'} inline-block"></span>
-                                </div>
-                                <div class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">${d.latency}</div>
-                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${d.is_online ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800'}">${d.is_online ? 'ONLINE' : 'OFFLINE'}</span>
                         </div>
                     </div>
                 `).join('');
 
-                if (rest.length > 0) {
-                    html += `
-                        <div class="mt-2">
-                            <select onchange="if(this.value) { openDeviceHistory(this.value); this.value=''; }" class="w-full text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-lg p-1.5 focus:outline-none cursor-pointer">
-                                <option value="">📁 Perangkat Lainnya (${rest.length})...</option>
-                                ${rest.map(d => `<option value="${d.name}">${d.name} (${d.ip}) [${d.is_online ? 'ONLINE' : 'OFFLINE'}]</option>`).join('')}
-                            </select>
-                        </div>
-                    `;
-                }
-
-                container.innerHTML = html;
+                container.innerHTML = `
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-[10px] text-gray-400 italic">${filtered.length} perangkat terdaftar</span>
+                        <span class="text-[10px] text-gray-400 italic">${filtered.length > 4 ? 'scroll ↓' : ''}</span>
+                    </div>
+                    <div class="space-y-2 max-h-56 overflow-y-auto text-xs font-mono pr-1">${rows}</div>
+                `;
             }
 
             ['Kapal', 'Office', 'Sterina'].forEach(site => {
