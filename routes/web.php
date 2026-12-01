@@ -15,7 +15,7 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 
     Route::get('/hardware-noc', function () {
-        return view('pages.pages.blank', ['title' => 'Hardware NOC']);
+        return view('pages.dashboard.hardware-noc', ['title' => 'Hardware NOC']);
     })->name('hardware-noc');
 
     Route::get('/cluster-gpu', function () {
