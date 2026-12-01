@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class NocController extends Controller
 {
-    private function checkDeviceStatus($ip, $port = 80)
+    private function checkDeviceStatus($ip, $ports = 80)
     {
         $start = microtime(true);
         
@@ -23,12 +23,18 @@ class NocController extends Controller
             return ['is_online' => true, 'latency' => max(1, $latency)];
         }
 
-        // 2. Strict TCP Port Check
-        $connected = @fsockopen($ip, $port, $errno, $errstr, 0.1);
-        if ($connected) {
-            $latency = round((microtime(true) - $start) * 1000);
-            fclose($connected);
-            return ['is_online' => true, 'latency' => max(1, $latency)];
+        // 2. Strict TCP Port Check across prioritized ports
+        if (!is_array($ports)) {
+            $ports = [$ports];
+        }
+
+        foreach ($ports as $port) {
+            $connected = @fsockopen($ip, $port, $errno, $errstr, 0.1);
+            if ($connected) {
+                $latency = round((microtime(true) - $start) * 1000);
+                fclose($connected);
+                return ['is_online' => true, 'latency' => max(1, $latency)];
+            }
         }
 
         return ['is_online' => false, 'latency' => 0];
@@ -96,10 +102,14 @@ class NocController extends Controller
             foreach ($devicesFromDb as $d) {
                 $name = $d->name;
                 $type = 'Hardware';
+                $port = [80, 443, 22];
+
                 if (stripos($name, 'AP ') !== false || stripos($name, 'Access Point') !== false || stripos($name, 'RAP') !== false || stripos($name, 'EW1300') !== false || stripos($name, 'cAP') !== false) {
                     $type = 'AP';
+                    $port = [80, 443, 8291];
                 } elseif (stripos($name, 'CCTV') !== false) {
                     $type = 'CCTV';
+                    $port = [8000, 8554, 554, 80]; // ONVIF, RTSP, RTSP std, HTTP
                 }
 
                 $devices[] = [
@@ -107,7 +117,7 @@ class NocController extends Controller
                     'ip' => $d->ip_address,
                     'site_group' => $d->site_group,
                     'type' => $type,
-                    'port' => 80
+                    'port' => $port
                 ];
             }
 
