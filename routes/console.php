@@ -13,19 +13,31 @@ Artisan::command('noc:poll', function () {
     $count = 0;
     foreach ($devices as $d) {
         $ip = $d->ip_address;
+        $name = $d->name;
+        
+        $ports = [80, 443, 22];
+        if (stripos($name, 'AP ') !== false || stripos($name, 'Access Point') !== false || stripos($name, 'RAP') !== false || stripos($name, 'EW1300') !== false || stripos($name, 'cAP') !== false) {
+            $ports = [80, 443, 8291];
+        } elseif (stripos($name, 'CCTV') !== false) {
+            $ports = [8000, 8554, 554, 80]; // ONVIF, RTSP, RTSP std, HTTP
+        }
+
         $start = microtime(true);
         $output = [];
         $status = 0;
         @exec(sprintf("ping -c 1 -W 0.5 %s", escapeshellarg($ip)), $output, $status);
         $latency = round((microtime(true) - $start) * 1000);
         $isOnline = ($status === 0);
-        
+
         if (!$isOnline) {
-            $connected = @fsockopen($ip, 80, $errno, $errstr, 0.1);
-            if ($connected) {
-                $isOnline = true;
-                $latency = round((microtime(true) - $start) * 1000);
-                fclose($connected);
+            foreach ($ports as $port) {
+                $connected = @fsockopen($ip, $port, $errno, $errstr, 0.1);
+                if ($connected) {
+                    $isOnline = true;
+                    $latency = round((microtime(true) - $start) * 1000);
+                    fclose($connected);
+                    break;
+                }
             }
         }
 
