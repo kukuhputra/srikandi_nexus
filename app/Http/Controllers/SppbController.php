@@ -53,7 +53,6 @@ class SppbController extends Controller
             $sppb->customer = $request->customer;
             $sppb->tgl_sppb = $request->tgl_sppb;
             $sppb->departement = $request->departement;
-            $sppb->keterangan = $request->keterangan;
 
             // Handle file upload to BYTEA
             if ($request->hasFile('dokumen_fisik')) {
@@ -70,12 +69,15 @@ class SppbController extends Controller
                 $sppb->save();
             }
 
+            $headerKeterangan = $request->keterangan;
+
             // Save items & sync master items
             foreach ($request->items as $index => $itemData) {
                 $kodeBarang = $itemData['kode_barang'] ?? 'BRG-' . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT);
                 $namaBarang = $itemData['nama_barang'];
                 $merkUkuran = $itemData['merk_ukuran'] ?? null;
                 $satuan = $itemData['satuan'] ?? 'Pcs';
+                $itemKet = $itemData['keterangan'] ?? $headerKeterangan;
 
                 // Auto-sync master items
                 MasterItem::updateOrCreate(
@@ -83,7 +85,7 @@ class SppbController extends Controller
                     [
                         'kode_barang' => $kodeBarang,
                         'satuan' => $satuan,
-                        'keterangan' => $itemData['keterangan'] ?? null
+                        'keterangan' => $itemKet
                     ]
                 );
 
@@ -95,7 +97,7 @@ class SppbController extends Controller
                     'merk_ukuran' => $merkUkuran,
                     'jumlah' => $itemData['jumlah'] ?? 1,
                     'satuan' => $satuan,
-                    'keterangan' => $itemData['keterangan'] ?? null,
+                    'keterangan' => $itemKet,
                 ]);
             }
 
@@ -132,7 +134,6 @@ class SppbController extends Controller
             $sppb->customer = $request->customer;
             $sppb->tgl_sppb = $request->tgl_sppb;
             $sppb->departement = $request->departement;
-            $sppb->keterangan = $request->keterangan;
 
             if ($request->hasFile('dokumen_fisik')) {
                 $file = $request->file('dokumen_fisik');
@@ -147,6 +148,8 @@ class SppbController extends Controller
                 $sppb->save();
             }
 
+            $headerKeterangan = $request->keterangan;
+
             // Remove old details and recreate
             DetailSppb::where('sppb_id', $sppb->id)->delete();
 
@@ -155,12 +158,14 @@ class SppbController extends Controller
                 $namaBarang = $itemData['nama_barang'];
                 $merkUkuran = $itemData['merk_ukuran'] ?? null;
                 $satuan = $itemData['satuan'] ?? 'Pcs';
+                $itemKet = $itemData['keterangan'] ?? $headerKeterangan;
 
                 MasterItem::updateOrCreate(
                     ['nama_barang' => $namaBarang, 'merk_ukuran' => $merkUkuran],
                     [
                         'kode_barang' => $kodeBarang,
-                        'satuan' => $satuan
+                        'satuan' => $satuan,
+                        'keterangan' => $itemKet
                     ]
                 );
 
@@ -172,7 +177,7 @@ class SppbController extends Controller
                     'merk_ukuran' => $merkUkuran,
                     'jumlah' => $itemData['jumlah'] ?? 1,
                     'satuan' => $satuan,
-                    'keterangan' => $itemData['keterangan'] ?? null,
+                    'keterangan' => $itemKet,
                 ]);
             }
 

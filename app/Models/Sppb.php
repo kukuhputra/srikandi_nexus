@@ -21,7 +21,6 @@ class Sppb extends Model
         'dokumen_fisik_nama',
         'dokumen_fisik_mime',
         'dokumen_fisik_data',
-        'keterangan',
         'is_locked',
         'status',
     ];
@@ -30,6 +29,11 @@ class Sppb extends Model
         'tgl_sppb' => 'date',
         'is_locked' => 'boolean',
     ];
+
+    public function getKeteranganAttribute()
+    {
+        return $this->details->pluck('keterangan')->filter()->implode(', ');
+    }
 
     public function details()
     {
