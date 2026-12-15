@@ -112,6 +112,20 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
+        'pgsql_ais' => [
+            'driver' => 'pgsql',
+            'host' => env('AIS_DB_HOST', '192.168.88.10'),
+            'port' => env('AIS_DB_PORT', '5433'),
+            'database' => env('AIS_DB_DATABASE', 'nexus_db'),
+            'username' => env('AIS_DB_USERNAME', 'bigbearcasaos'),
+            'password' => env('AIS_DB_PASSWORD', 'bigbearcasaos'),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => 'prefer',
+        ],
+
     ],
 
     /*
